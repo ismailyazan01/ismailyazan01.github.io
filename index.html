@@ -105,6 +105,7 @@ footer{background:var(--deep);color:#9fb7ae;font-size:14px;padding:18px max(5vw,
 .pctl button{flex:1 1 90px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
 .pctl button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 @media(max-width:860px){.wres{grid-template-columns:minmax(0,1fr)}}
+@media print{nav{display:none}header.band{min-height:1550px;box-sizing:border-box;display:flex;align-items:center}header.band>.wrap{width:100%}#education,#beyond{break-before:page}.btns,button{display:none}article,.card,.feat,.job,.links,.facts,figure,svg,li{break-inside:avoid}h2,h3{break-after:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media(max-width:860px){.hero,.feat,.cards,.edu,.skills{grid-template-columns:minmax(0,1fr)}.photo{max-width:420px}.facts,.links{grid-template-columns:repeat(2,minmax(0,1fr))}.job{grid-template-columns:minmax(0,1fr);gap:6px}}
 </style>
 </head>
@@ -130,6 +131,7 @@ footer{background:var(--deep);color:#9fb7ae;font-size:14px;padding:18px max(5vw,
    <div class="btns">
     <a class="btn main" href="#projects">See my work</a>
     <a class="btn" href="Yazan_Ismail_Resume.pdf">Resume (PDF)</a>
+    <a class="btn" href="Yazan_Ismail_Portfolio.pdf" download>Portfolio (PDF)</a>
     <a class="btn" href="https://github.com/ismailyazan01">GitHub</a>
     <a class="btn" href="https://www.linkedin.com/in/yazanismail/">LinkedIn</a>
    </div>
@@ -276,7 +278,7 @@ footer{background:var(--deep);color:#9fb7ae;font-size:14px;padding:18px max(5vw,
   <a href="https://github.com/ismailyazan01"><small>GitHub</small><b>ismailyazan01</b></a>
   <a href="https://valetpass.org"><small>Company</small><b>valetpass.org</b></a>
  </div>
- <div class="btns"><a class="btn main" href="Yazan_Ismail_Resume.pdf">Download my resume (PDF)</a></div>
+ <div class="btns"><a class="btn main" href="Yazan_Ismail_Resume.pdf">Download my resume (PDF)</a><a class="btn" href="Yazan_Ismail_Portfolio.pdf" download>Download this portfolio (PDF)</a></div>
 </div></section>
 <footer><div class="wrap">Yazan Ismail · Seattle, WA</div></footer>
 
