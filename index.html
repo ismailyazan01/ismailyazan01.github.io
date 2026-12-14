@@ -105,7 +105,8 @@ footer{background:var(--deep);color:#9fb7ae;font-size:14px;padding:18px max(5vw,
 .pctl button{flex:1 1 90px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
 .pctl button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 @media(max-width:860px){.wres{grid-template-columns:minmax(0,1fr)}}
-@media print{nav{display:none}header.band{min-height:1550px;box-sizing:border-box;display:flex;align-items:center}header.band>.wrap{width:100%}#education,#beyond{break-before:page}.btns,button{display:none}article,.card,.feat,.job,.links,.facts,figure,svg,li{break-inside:avoid}h2,h3{break-after:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.ponly{display:none}
+@media print{.ponly{display:block}.ponly.pin{display:inline}a.ponly,.ponly a{color:var(--lime)}nav{display:none}header.band{min-height:1550px;box-sizing:border-box;display:flex;align-items:center}header.band>.wrap{width:100%}#education,#beyond{break-before:page}.btns,button{display:none}article,.card,.feat,.job,.links,.facts,figure,svg,li{break-inside:avoid}h2,h3{break-after:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media(max-width:860px){.hero,.feat,.cards,.edu,.skills{grid-template-columns:minmax(0,1fr)}.photo{max-width:420px}.facts,.links{grid-template-columns:repeat(2,minmax(0,1fr))}.job{grid-template-columns:minmax(0,1fr);gap:6px}}
 </style>
 </head>
@@ -128,6 +129,7 @@ footer{background:var(--deep);color:#9fb7ae;font-size:14px;padding:18px max(5vw,
    <div class="role">Software Engineer and Math Student at the University of Washington</div>
    <p>I build software, and I'm working toward a math degree. I'm building Valet Pass, a full-stack valet ticketing platform that came out of four years working valet, after software internships at T-Mobile and IntelligenceX.</p>
    <p>I work at Boeing in Everett while finishing a B.S. in Mathematics at UW.</p>
+   <p class="ponly" style="margin-top:22px;font-weight:600">Live portfolio: <a href="https://yazan-ismail.com">yazan-ismail.com</a></p>
    <div class="btns">
     <a class="btn main" href="#projects">See my work</a>
     <a class="btn" href="Yazan_Ismail_Resume.pdf">Resume (PDF)</a>
@@ -280,7 +282,7 @@ footer{background:var(--deep);color:#9fb7ae;font-size:14px;padding:18px max(5vw,
  </div>
  <div class="btns"><a class="btn main" href="Yazan_Ismail_Resume.pdf">Download my resume (PDF)</a><a class="btn" href="Yazan_Ismail_Portfolio.pdf" download>Download this portfolio (PDF)</a></div>
 </div></section>
-<footer><div class="wrap">Yazan Ismail · Seattle, WA</div></footer>
+<footer><div class="wrap">Yazan Ismail · Seattle, WA<span class="ponly pin"> · <a href="https://yazan-ismail.com">yazan-ismail.com</a></span></div></footer>
 
 <script>
 {
