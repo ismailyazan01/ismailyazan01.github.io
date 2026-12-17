@@ -33,7 +33,7 @@ nav .scroll a:hover,nav .scroll a:focus-visible{color:var(--lime)}
 header{background:var(--deep);color:#fff}
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center}
 .hero h1{font-size:clamp(44px,6.4vw,76px);letter-spacing:-.02em}
-.role{font-size:clamp(19px,2vw,23px);color:var(--lime);margin:14px 0 22px;font-weight:500}
+.role{font-size:clamp(19px,2vw,23px);color:var(--lime);margin:14px 0 22px;font-weight:500;line-height:1.4}.role span{display:block}.role span+span{color:#d7e6e0;font-size:.86em;margin-top:4px}
 .hero p{max-width:60ch;color:#d7e6e0;margin:0 0 14px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;text-decoration:none;font-weight:600;border:1px solid #ffffff40;color:#fff}
@@ -58,7 +58,12 @@ ul.pts{margin:0;padding-left:20px}ul.pts li{margin-bottom:8px}
 .tix{background:var(--deep);border-radius:14px;padding:22px;color:#fff;display:grid;gap:14px;align-content:space-between}
 .thead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.thead b{font-family:"Inter Tight",sans-serif;font-size:18px}
 .sync{font-size:13.5px;padding:4px 10px;border-radius:99px;background:#ff6f5926;color:#ffb3a6}
-.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.roles span{font-size:13.5px;text-align:center;padding:6px 4px;border-bottom:3px solid #ffffff30;color:#d7e6e0}.roles span:nth-child(3){border-color:var(--lime);color:#fff}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.roles button,.flow button{font:inherit;cursor:pointer}
+.roles button{font-size:13.5px;text-align:center;padding:6px 4px;border:0;border-bottom:3px solid #ffffff30;background:none;color:#d7e6e0}.roles button[aria-selected=true]{border-color:var(--lime);color:#fff}.roles button:hover{color:#fff}
+.pane{background:#ffffff0d;border-radius:10px;padding:12px 14px;min-height:118px}.pane small{color:#b7cbc4;font-size:13.5px;display:block}.pane b{display:block;font-size:15px;margin:4px 0 6px}.pane ul{margin:0;padding-left:18px;font-size:14px;color:#e9efec;display:grid;gap:3px}
+.tsec{display:grid;gap:12px;border-top:1px solid #ffffff1f;padding-top:14px}.tsec>small{color:#b7cbc4;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
+.sync.on{background:#d9f5a626;color:var(--lime)}.st{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--lime);color:var(--deep)}
+.log li.new{color:var(--lime)}.log li.new time{color:var(--lime)}
 .log{background:#ffffff0d;border-radius:10px;padding:12px 14px}.log small{color:#b7cbc4;font-size:13.5px}.log ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.log li{display:grid;grid-template-columns:72px 1fr;gap:8px;font-size:14px;color:#e9efec}.log time{color:#b7cbc4}
 .cap{color:#b7cbc4;font-size:13.5px}
 .ticket{background:#fff;color:#121816;border-radius:12px;padding:16px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;box-shadow:0 12px 24px -10px #0008}
@@ -66,8 +71,9 @@ ul.pts{margin:0;padding-left:20px}ul.pts li{margin-bottom:8px}
 .ticket b{font-family:"Inter Tight",sans-serif;font-size:19px;display:block}
 .ticket small{color:#4f5b57;font-size:13.5px;display:block}
 .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.flow span{text-align:center;font-size:13.5px;padding:8px 6px;border-radius:8px;background:#ffffff14;color:#d7e6e0}
-.flow span:first-child{background:var(--lime);color:var(--deep);font-weight:600}
+.flow button{text-align:center;font-size:13.5px;padding:8px 6px;border-radius:8px;border:0;background:#ffffff14;color:#d7e6e0}.flow button:hover{background:#ffffff26}
+.flow button[aria-selected=true]{background:var(--lime);color:var(--deep);font-weight:600}
+.roles button:focus-visible,.flow button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .card{border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px)}
 .tl{display:grid;gap:0}
@@ -109,6 +115,7 @@ footer{background:var(--deep);color:#9fb7ae;font-size:14px;padding:18px max(5vw,
 @media(max-width:860px){.wres{grid-template-columns:minmax(0,1fr)}}
 .ponly{display:none}
 @media print{.ponly{display:block}.ponly.pin{display:inline}a.ponly,.ponly a{color:var(--lime)}nav{display:none}header.band{min-height:1550px;box-sizing:border-box;display:flex;align-items:center}header.band>.wrap{width:100%}#education,#beyond{break-before:page}.btns,button{display:none}article,.card,.feat,.job,.links,.facts,figure,svg,li{break-inside:avoid}h2,h3{break-after:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.roles button,.flow button{display:block}#vpRole,.tsec>small{display:none}.tsec{border:0;padding-top:0}}
 @media(max-width:860px){.hero,.feat,.cards,.edu,.skills{grid-template-columns:minmax(0,1fr)}.photo{max-width:420px}.facts,.links{grid-template-columns:repeat(2,minmax(0,1fr))}.job{grid-template-columns:minmax(0,1fr);gap:6px}}
 </style>
 </head>
@@ -128,7 +135,7 @@ footer{background:var(--deep);color:#9fb7ae;font-size:14px;padding:18px max(5vw,
  <div class="hero">
   <div>
    <h1>Yazan Ismail</h1>
-   <div class="role">Forward-Deployed Engineer &amp; Founder at Valet Pass · Part-Time Math Student at the University of Washington</div>
+   <div class="role"><span>Forward-Deployed Engineer &amp; Founder at Valet Pass</span><span>Part-Time Math Student at the University of Washington</span></div>
    <p>I build software, and I'm working toward a math degree. I'm building <a class="vp" href="https://valetpass.org">Valet Pass</a>, a full-stack valet ticketing platform that came out of four years working valet, after software internships at T-Mobile and IntelligenceX.</p>
    <p>I'm finishing a B.S. in Mathematics part-time at UW, expected June 2028.</p>
    <p class="ponly" style="margin-top:22px;font-weight:600">Live portfolio: <a href="https://yazan-ismail.com">yazan-ismail.com</a></p>
@@ -146,7 +153,7 @@ footer{background:var(--deep);color:#9fb7ae;font-size:14px;padding:18px max(5vw,
   <div><b>3</b><small>software internships</small></div>
   <div><b><a class="vp" href="https://valetpass.org">Valet Pass</a></b><small>founder, building solo</small></div>
   <div><b>UW Math</b><small>part-time, B.S. expected June 2028</small></div>
-  <div><b>3 languages</b><small>English, Arabic, Russian</small></div>
+  <div><b>2 languages</b><small>English, Arabic</small></div>
  </div>
 </div></header>
 
@@ -165,16 +172,20 @@ footer{background:var(--deep);color:#9fb7ae;font-size:14px;padding:18px max(5vw,
    </ul>
    <div class="tags"><span>TypeScript</span><span>React</span><span>Next.js</span><span>Prisma</span><span>PostgreSQL</span><span>Vercel</span><span>Google Wallet</span><span>Playwright</span></div>
   </div>
-  <div class="tix" aria-hidden="true">
-   <div class="thead"><b>Valet Pass</b><span class="sync">Offline · 2 updates queued</span></div>
-   <div class="roles"><span>Owner</span><span>Manager</span><span>Lead</span><span>Runner</span></div>
-   <div class="ticket">
+  <div class="tix">
+   <div class="thead"><b>Valet Pass</b><span class="sync" id="vpSync">Online · synced</span></div>
+   <div class="roles" role="tablist" aria-label="Valet Pass roles"><button role="tab" data-role="0">Owner</button><button role="tab" data-role="1">Manager</button><button role="tab" data-role="2">Lead</button><button role="tab" data-role="3">Runner</button></div>
+   <div class="pane" id="vpRole" role="tabpanel" aria-live="polite"></div>
+   <div class="tsec">
+    <small>One ticket, step by step</small>
+    <div class="ticket">
     <svg viewBox="0 0 21 21" shape-rendering="crispEdges"><rect width="21" height="21" fill="#fff"/><g fill="#0f2b26"><rect x="0" y="0" width="7" height="7"/><rect x="14" y="0" width="7" height="7"/><rect x="0" y="14" width="7" height="7"/></g><g fill="#fff"><rect x="1" y="1" width="5" height="5"/><rect x="15" y="1" width="5" height="5"/><rect x="1" y="15" width="5" height="5"/></g><g fill="#0f2b26"><rect x="2" y="2" width="3" height="3"/><rect x="16" y="2" width="3" height="3"/><rect x="2" y="16" width="3" height="3"/><rect x="9" y="1" width="2" height="2"/><rect x="8" y="4" width="1" height="3"/><rect x="11" y="5" width="2" height="1"/><rect x="9" y="8" width="3" height="1"/><rect x="1" y="9" width="2" height="2"/><rect x="4" y="9" width="3" height="1"/><rect x="13" y="9" width="2" height="3"/><rect x="17" y="8" width="3" height="2"/><rect x="8" y="11" width="2" height="2"/><rect x="16" y="12" width="4" height="1"/><rect x="9" y="15" width="2" height="3"/><rect x="12" y="14" width="3" height="2"/><rect x="16" y="15" width="2" height="2"/><rect x="13" y="18" width="5" height="1"/><rect x="19" y="18" width="2" height="3"/><rect x="11" y="19" width="1" height="2"/><rect x="18" y="13" width="1" height="1"/></g></svg>
-    <div><small>Valet ticket</small><b>Claim check #0427</b><small>Scan at pickup · added to Google Wallet</small></div>
+    <div><small>Valet ticket</small><b>Claim check #0427</b><small id="vpNote">Scan at pickup · added to Google Wallet</small><span class="st" id="vpState">Checked in</span></div>
+    </div>
+    <div class="flow" role="tablist" aria-label="Ticket steps"><button role="tab" data-step="0">Check in</button><button role="tab" data-step="1">Park</button><button role="tab" data-step="2">Request</button><button role="tab" data-step="3">Hand off</button></div>
+    <div class="log" role="tabpanel" aria-live="polite"><small>Handoff log · append-only</small><ol id="vpLog"></ol></div>
    </div>
-   <div class="flow"><span>Check in</span><span>Park</span><span>Request</span><span>Hand off</span></div>
-   <div class="log"><small>Handoff log · append-only</small><ol><li><time>6:02 PM</time>Checked in by Runner</li><li><time>6:05 PM</time>Parked, lot B</li><li><time>9:41 PM</time>Requested from Wallet pass</li><li><time>9:46 PM</time>Handed off by Lead</li></ol></div>
-   <small class="cap">Illustration with sample data: QR claim check, role hierarchy, offline queue and the append-only handoff log.</small>
+   <small class="cap">Interactive illustration with sample data. Tap a role to see what it can do, or a step to follow one ticket through the append-only handoff log.</small>
   </div>
  </article>
  <div class="cards">
@@ -324,6 +335,20 @@ document.getElementById('next').onclick=()=>{clearTimeout(tm);go(1)};
 document.getElementById('play').onclick=e=>{run=!run;e.target.textContent=run?'Pause':'Play';if(run)tick();else clearTimeout(tm)};
 show();tm=setTimeout(tick,500);
 }
+
+(()=>{const R=[["Owner","Runs the company account",["Adds venues and events","Invites managers and staff","Sees every event's tickets and logs"]],
+["Manager","Runs an event",["Sets up the event and lots","Assigns leads and runners","Watches live ticket status"]],
+["Lead","Runs the valet stand on shift",["Assigns runners to cars","Hands off keys at pickup","Fixes mistakes on a ticket"]],
+["Runner","Moves the cars",["Checks cars in and issues QR tickets","Parks and retrieves cars","Keeps working offline: updates queue until signal returns"]]];
+const S=[["6:02 PM","Checked in by Runner","Checked in","Scan at pickup · added to Google Wallet","Online · synced"],
+["6:05 PM","Parked, lot B","Parked","Saved offline, will sync when signal returns","Offline · 1 update queued"],
+["9:41 PM","Requested from Wallet pass","Requested","Guest tapped Request on their Wallet pass","Online · synced"],
+["9:46 PM","Handed off by Lead","Handed off","Keys returned · ticket closed","Online · synced"]];
+const $=i=>document.getElementById(i),rb=[...document.querySelectorAll('[data-role]')],sb=[...document.querySelectorAll('[data-step]')];
+function role(i){rb.forEach((b,j)=>b.setAttribute('aria-selected',i==j));const r=R[i];$('vpRole').innerHTML='<small>'+r[0]+' view</small><b>'+r[1]+'</b><ul>'+r[2].map(x=>'<li>'+x+'</li>').join('')+'</ul>'}
+function step(i){sb.forEach((b,j)=>b.setAttribute('aria-selected',i==j));const t=S[i];$('vpState').textContent=t[2];$('vpNote').textContent=t[3];$('vpSync').textContent=t[4];$('vpSync').classList.toggle('on',t[4].startsWith('Online'));
+$('vpLog').innerHTML=S.slice(0,i+1).map((x,j)=>'<li'+(j==i?' class="new"':'')+'><time>'+x[0]+'</time>'+x[1]+'</li>').join('')}
+rb.forEach((b,i)=>b.onclick=()=>role(i));sb.forEach((b,i)=>b.onclick=()=>step(i));role(2);step(3)})();
 </script>
 </body>
 </html>
